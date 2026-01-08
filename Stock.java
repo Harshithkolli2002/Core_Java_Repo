@@ -1,11 +1,32 @@
 import java.math.BigInteger;
+import java.util.Optional;
 
 public class Stock {
-
+    // These are Instance Variables (Living on the Heap)
+    private String tickerSymbol;
+    private String tickerName;
+    private BigInteger marketCap;
+    private int sector_id;
+    private int subsector_id;
+    private double currentRatio;
     public Stock() {
 
     }
 
+    /**
+     * in this method I used the instance variables to print all instance values
+     *
+     */
+    public void printAllVariables()
+{
+    System.out.println(this.tickerSymbol="AAPL");
+    System.out.println(this.tickerName="Apple Inc.");
+    System.out.println(this.sector_id=34);
+    System.out.println(this.subsector_id=176);
+    System.out.println(this.marketCap=new BigInteger("23445567"));
+    System.out.println(this.currentRatio=42324.233);
+
+}
     /**
      * constructing a glorified set method.
      * @param tickerSymbol
@@ -20,14 +41,10 @@ public class Stock {
         this.subsector_id = subsector_id;
     }
 
-    // These are Instance Variables (Living on the Heap)
-    private String tickerSymbol;
-    private String tickerName;
-    private BigInteger marketCap;
-    private int sector_id;
-    private int subsector_id;
-    private double currentRatio;
+
 //getter and setter method
+
+
     public String getTickerSymbol() {
         return tickerSymbol;
     }
