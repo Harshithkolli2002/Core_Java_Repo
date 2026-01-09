@@ -2,6 +2,11 @@ import java.math.BigInteger;
 import java.util.Optional;
 
 public class Stock {
+    private static String junkvar="What the ..";
+    public static String someJunkmtd(String someInput)
+    {return junkvar+someInput;}
+
+
     // These are Instance Variables (Living on the Heap)
     private String tickerSymbol;
     private String tickerName;
