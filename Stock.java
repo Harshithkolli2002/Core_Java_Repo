@@ -1,12 +1,10 @@
 import java.math.BigInteger;
+import java.util.Objects;
 import java.util.Optional;
-
 public class Stock {
     private static String junkvar="What the ..";
     public static String someJunkmtd(String someInput)
     {return junkvar+someInput;}
-
-
     // These are Instance Variables (Living on the Heap)
     private String tickerSymbol;
     private String tickerName;
@@ -17,7 +15,6 @@ public class Stock {
     public Stock() {
 
     }
-
     /**
      * in this method I used the instance variables to print all instance values
      *
@@ -30,7 +27,6 @@ public class Stock {
     System.out.println(this.subsector_id=176);
     System.out.println(this.marketCap=new BigInteger("23445567"));
     System.out.println(this.currentRatio=42324.233);
-
 }
     /**
      * constructing a glorified set method.
@@ -45,11 +41,7 @@ public class Stock {
         this.sector_id = sector_id;
         this.subsector_id = subsector_id;
     }
-
-
 //getter and setter method
-
-
     public String getTickerSymbol() {
         return tickerSymbol;
     }
@@ -83,9 +75,20 @@ public class Stock {
     public double getCurrentRatio() {
         return currentRatio;
     }
+    @Override
+    public boolean equals(Object o) {
+        if (o == null || getClass() != o.getClass()) return false;
+        Stock stock = (Stock) o;
+        return Objects.equals(tickerSymbol, stock.tickerSymbol) && Objects.equals(tickerName, stock.tickerName);
+    }
+    @Override
+    public int hashCode() {
+        return Objects.hash(tickerSymbol, tickerName);
+    }
     public void setCurrentRatio(double currentRatio) {
         this.currentRatio = currentRatio;
     }
     public static void main(String[] args) {
+
     }
 }

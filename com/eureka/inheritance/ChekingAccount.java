@@ -1,5 +1,4 @@
 package com.eureka.inheritance;
-
 import java.math.BigDecimal;
 import java.math.BigInteger;
 

@@ -6,7 +6,6 @@ public class AccountsPlayGround {
     public static void main(String[] args) {
        ChekingAccount checkingAccount1=new ChekingAccount("CHK1",new BigDecimal("100"));
        SavingAccount savingAccount1=new SavingAccount("SAV1",new BigDecimal("100"));
-//       checkingAccount1.deposit(new BigDecimal("20"));
 //       checkingAccount1.withDrawal(new BigDecimal("10"));
        System.out.println("Balance after deposit in acct num "
                +checkingAccount1.accountNumber+" is "+checkingAccount1.deposit(new BigDecimal("20")));
@@ -32,12 +31,10 @@ public class AccountsPlayGround {
         System.out.println(savingsAccount2.withDrawal(new BigDecimal("15")));
         System.out.println("Balance in savings  Account "+savingsAccount2.getAccountNumber()+"is "+savingsAccount2.getAccountBalance());
         System.out.println("is checking account an account ?"+(checkingAccount2 instanceof Account));
-
+       System.out.println("checkingsAcc2"+checkingAccount2);
         Account[] axxountArray=new Account[]{checkingAccount1,savingAccount1,checkingAccount2,savingsAccount2};
         calculateTotalBankDepositBal(axxountArray);
-
     }
-
     /**
      * Method that takes an account array and calculates the total bank bal
      * @param axxountArray

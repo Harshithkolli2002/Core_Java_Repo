@@ -40,6 +40,15 @@ public abstract class Account {/// absrtract classes cannot have objects created
         accountBalance=accountBalance.add(depositAmount);
         return getAccountBalance();
     }
+
+    @Override
+    public String toString() {
+        return "Account{" +
+                "accountNumber='" + accountNumber + '\'' +
+                ", accountBalance=" + accountBalance +
+                '}';
+    }
+
     abstract void printAccountDetails();
 
 
