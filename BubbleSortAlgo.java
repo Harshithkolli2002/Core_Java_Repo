@@ -41,6 +41,12 @@ public class BubbleSortAlgo {
         System.out.println( Arrays.toString(bubbelSort(arr)));
 
     }
+
+    /**
+     * Performing bubble sort in Asc order .
+     * @param arr
+     * @return
+     */
     public static int[] bubbelSort(int[]arr)
     {
         int digitPLace;
@@ -59,13 +65,19 @@ public class BubbleSortAlgo {
 
     }
 
-    public static void  swapTwoNums(int[]arr,int num1,int num2)
+    /**
+     * Created mtd for swaping of 2 indexs in the array given that arr[index1 is greater] than arr[index2]
+     * @param arr
+     * @param index1
+     * @param index2
+     */
+    public static void  swapTwoNums(int[]arr,int index1,int index2)
 
     {
         int temp;
-        temp=arr[num1];
-        arr[num1]=arr[num2];
-        arr[num2]=temp;
+        temp=arr[index1];
+        arr[index1]=arr[index2];
+        arr[index2]=temp;
 
     }
 
