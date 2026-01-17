@@ -1,8 +1,9 @@
-package com.eureka.stocks.vo;
+package com.eureka.stocks.VO;
 
 import java.util.Objects;
 
-public class SubSectorVO {
+public class SubSectorVO implements Comparable<SubSectorVO>{
+
     private int subSectorID;
     private String subSectorName;
     private int sectorID;
@@ -12,10 +13,6 @@ public class SubSectorVO {
 
     public SubSectorVO(int subSectorID) {
         this.subSectorID = subSectorID;
-    }
-
-    public int getSubSectorID() {
-        return subSectorID;
     }
 
     public String getSubSectorName() {
@@ -34,13 +31,17 @@ public class SubSectorVO {
         this.sectorID = sectorID;
     }
 
+    public int getSubSectorID() {
+        return subSectorID;
+    }
+
     @Override
     public String toString() {
         return "SubSectorVO{" +
                 "subSectorID=" + subSectorID +
                 ", subSectorName='" + subSectorName + '\'' +
                 ", sectorID=" + sectorID +
-                '}';
+                '}'+'\n';
     }
 
     @Override
@@ -54,4 +55,20 @@ public class SubSectorVO {
     public int hashCode() {
         return Objects.hashCode(subSectorID);
     }
+
+    /**
+     * Natural order that has to be establised is descending order by SubSectorID
+     * @param o the object to be compared.
+     * @return
+     */
+    @Override
+    public int compareTo(SubSectorVO o) {
+        if(this.subSectorID>o.getSubSectorID())
+        return -1;
+        else if(this.subSectorID<o.getSubSectorID())
+            return 1;
+        else
+            return 0;
+    }
+
 }

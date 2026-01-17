@@ -2,10 +2,11 @@ package com.eureka.stocks.VO;
 
 import java.util.Objects;
 
-/***
- * This class is used to create instances/objects that each represent a Sector Record or a row from the sector_lookup table
+/**
+ * This class is used to create instances/Objects that each represent a Sector Record or a row from the sector_lookup table
  */
-public class SectorVO {
+public class SectorVO implements Comparable<SectorVO> {
+
     private int sectorID;
     private String sectorName;
 
@@ -28,6 +29,7 @@ public class SectorVO {
         this.sectorName = sectorName;
     }
 
+
     @Override
     public boolean equals(Object o) {
         if (o == null || getClass() != o.getClass()) return false;
@@ -45,6 +47,11 @@ public class SectorVO {
         return "SectorVO{" +
                 "sectorID=" + sectorID +
                 ", sectorName='" + sectorName + '\'' +
-                '}';
+                '}'+'\n';
+    }
+
+    @Override
+    public int compareTo(SectorVO o) {
+        return this.sectorName.compareTo(o.sectorName);
     }
 }
