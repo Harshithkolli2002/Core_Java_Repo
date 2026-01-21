@@ -1,5 +1,4 @@
 import java.util.ArrayList;
-import java.util.Collection;
 import java.util.Collections;
 import java.util.List;
 
@@ -61,6 +60,11 @@ public class listPlayground {
         {
             System.out.println(eachStock);
         }
+        System.out.println("------------------------------");
+
+        stockList.forEach(System.out::println);
+        System.out.println("------------------------------");
+        stockList.forEach(stock -> System.out.println(""+stock));
         System.out.println("-----------//WrapperClss//-------------------");
         int i =34;
         Integer iInt=i;
