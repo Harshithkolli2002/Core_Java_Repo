@@ -4,7 +4,7 @@ import java.util.Optional;
 public class Stock {
     private static String junkvar="What the ..";
 
-    public Stock(String nvdia, String nvida) {
+    public Stock(String tickerSymbol, String tickerName) {
     }
 
 
