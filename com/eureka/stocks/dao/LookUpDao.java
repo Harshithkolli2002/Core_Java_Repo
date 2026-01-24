@@ -82,7 +82,7 @@ public class LookUpDao extends BaseDAO {
         }
         return subSectorVO;
     }
-    public static List<SubSectorVO> getAllSubSectors()
+    public List<SubSectorVO> getAllSubSectors()
     {
         String subSectorquery= """
                 select\s

@@ -2,6 +2,7 @@ package com.eureka.stocks.dao;
 
 import com.eureka.stocks.VO.StockVO;
 
+import java.math.BigDecimal;
 import java.math.BigInteger;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
@@ -11,10 +12,6 @@ import java.util.List;
 
 public class StockFundamentalsDao extends BaseDAO{
 
-    public StockFundamentalsDao()
-    {
-        super();
-    }
 public List<StockVO>  getStockFundamentals()
 {
 
@@ -22,6 +19,7 @@ public List<StockVO>  getStockFundamentals()
              select
             sl.ticker_Symbol,
             sl.sector_id,
+            sl.subsector_id,
             sl.market_cap,
             sl.current_ratio
              from
@@ -35,8 +33,9 @@ public List<StockVO>  getStockFundamentals()
             StockVO stockVO=new StockVO();
             stockVO.setTicker_Symbol(resultSet.getString("ticker_Symbol"));
             stockVO.setSector_Id(resultSet.getInt("sector_id"));
-            stockVO.setMarket_Cap(BigInteger.valueOf(resultSet.getLong("market_cap")));
+            stockVO.setMarket_Cap(BigDecimal.valueOf(resultSet.getLong("market_cap")));
             stockVO.setCurrent_Ratio(resultSet.getBigDecimal("current_ratio"));
+            stockVO.setSubsector_Id(resultSet.getInt("Subsector_Id"));
             allStock.add(stockVO);
         }
         return allStock;

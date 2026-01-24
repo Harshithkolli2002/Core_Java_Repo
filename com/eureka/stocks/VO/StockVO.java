@@ -20,8 +20,17 @@ public class StockVO implements  Comparable<StockVO>{
 
     private String Ticker_Symbol;
 private int Sector_Id;
-private BigInteger Market_Cap;
+private int Subsector_Id;
+private BigDecimal Market_Cap;
 private BigDecimal Current_Ratio;
+
+    public int getSubsector_Id() {
+        return Subsector_Id;
+    }
+
+    public void setSubsector_Id(int subsector_Id) {
+        Subsector_Id = subsector_Id;
+    }
 
     public StockVO()
     {
@@ -44,11 +53,11 @@ private BigDecimal Current_Ratio;
         Sector_Id = sector_Id;
     }
 
-    public BigInteger getMarket_Cap() {
+    public BigDecimal getMarket_Cap() {
         return Market_Cap;
     }
 
-    public void setMarket_Cap(BigInteger market_Cap) {
+    public void setMarket_Cap(BigDecimal market_Cap) {
         Market_Cap = market_Cap;
     }
 
@@ -65,6 +74,7 @@ private BigDecimal Current_Ratio;
         return "StockVO{" +
                 "Ticker_Symbol='" + Ticker_Symbol + '\'' +
                 ", Sector_Id=" + Sector_Id +
+                ", Subsector_Id=" + Subsector_Id +
                 ", Market_Cap=" + Market_Cap +
                 ", Current_Ratio=" + Current_Ratio +
                 '}';

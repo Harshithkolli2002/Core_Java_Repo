@@ -1,6 +1,8 @@
 import java.util.ArrayList;
 import java.util.Collections;
+import java.util.Comparator;
 import java.util.List;
+import java.util.stream.Collectors;
 
 public class listPlayground {
     public static void main(String[] args) {
@@ -79,7 +81,14 @@ public class listPlayground {
         }
         System.out.println("Total of imtlist values in "+total);
        System.out.println("Does intlist contains 49?"+intlist.contains(49));
-
-
+     // My First Stream
+        List<Integer>intList=List.of(1,2,3,4,5,6,7,8,9);
+        List<String> streamStringList=intList.stream()
+                .filter(n ->n%2==0)
+                .sorted(Comparator.comparing(Integer::intValue).reversed())
+                .map((x)->"TEST"+x)
+                .limit(2)//Same as limit in SQL
+                .collect(Collectors.toList());
+        System.out.println(streamStringList);
     }
 }
