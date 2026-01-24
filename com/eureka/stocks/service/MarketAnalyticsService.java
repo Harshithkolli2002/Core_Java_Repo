@@ -1,6 +1,8 @@
 package com.eureka.stocks.service;
 
-import com.eureka.stocks.VO.SectorVO;
+import com.eureka.stocks.VO
+
+        .SectorVO;
 import com.eureka.stocks.VO.StockPriceHistrory;
 import com.eureka.stocks.VO.StockVO;
 import com.eureka.stocks.VO.SubSectorVO;
@@ -13,8 +15,11 @@ import com.eureka.stocks.sorting.SubSectorNameComprator;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;
+import java.time.Month;
+import java.time.format.DateTimeFormatter;
 import java.util.*;
 import java.util.stream.Collectors;
+import java.util.stream.Stream;
 
 public class MarketAnalyticsService {
 
@@ -198,4 +203,98 @@ public class MarketAnalyticsService {
 
         System.out.println(result);
     }
+
+    public void getSectorStocksCount() {
+        List<StockVO> stockFundamentalsList = stockFundamentalsDao.getStockFundamentals();
+        List<SectorVO> allSectorsList = lookUpDAO.getAllSectors();
+        Map<Integer, String> sectorMap = allSectorsList.stream()
+                .collect(Collectors.toMap(
+                        SectorVO::getSectorID,
+                        SectorVO::getSectorName
+                ));
+        Map<String, Integer> finalOutputMap = new TreeMap<>();
+        for (StockVO stockVO : stockFundamentalsList) {
+            int count = finalOutputMap.computeIfAbsent(sectorMap.get(stockVO.getSector_Id()), (key) -> 0) + 1;
+            finalOutputMap.put(sectorMap.get(stockVO.getSector_Id()), count);
+        }
+    }
+
+    // For each year, Calculate the lowest price for a given stock
+    public void getLowestPriceForStock(String tickerSymbol, LocalDate fromDate, LocalDate toDate) {
+        List<StockPriceHistrory> priceHistroryList = stockPriceHistoryDao.StockPricehistoryDao(tickerSymbol, fromDate, toDate);
+        Map<Integer, List<StockPriceHistrory>> extractingYearFromDate = priceHistroryList.stream()
+                .collect(Collectors.groupingBy((stockPriceHistrory -> stockPriceHistrory.getTradingDate().getYear())));
+
+        Map<Integer, StockPriceHistrory> finalOutPutMap = new TreeMap<>();
+        extractingYearFromDate.forEach((year, priceHistroryList1) ->
+        {
+            Optional<StockPriceHistrory> lowestCp = priceHistroryList.stream()
+                    .sorted(Comparator.comparing(StockPriceHistrory::getClosePrice))
+                    .findFirst();
+            lowestCp.ifPresent(lowestCp1 -> finalOutPutMap.put(year, lowestCp1));
+
+        });
+        System.out.println(finalOutPutMap);
+    }
+    public void streamsRecap()
+    {
+        //Generating a subList from a Given List
+        List<StockVO> stockFundamentals = stockFundamentalsDao.getStockFundamentals();
+        List<SectorVO> allSectors = lookUpDAO.getAllSectors();
+        List<SubSectorVO> subSectorList = lookUpDAO.getAllSubSectors();
+
+        List<StockVO> subList = stockFundamentals.stream()
+                .filter(stockVO -> stockVO.getSector_Id() == 34)
+                .collect(Collectors.toList());
+        //Top  HelathCare Stocks by CurrentRatio null
+        List<StockVO> collect1 = stockFundamentals.stream()
+                .filter(stockVO -> stockVO.getSector_Id() == 34)
+                .sorted(Comparator.comparing(StockVO::getCurrent_Ratio, Comparator.nullsFirst(BigDecimal::compareTo)).reversed())
+                .collect(Collectors.toList());
+        //Top 5 HelathCare Stocks by CurrentRatio
+        List<String> collect = stockFundamentals.stream()
+                .filter(stockVO -> stockVO.getSector_Id() == 34)
+                .sorted(Comparator.comparing(StockVO::getCurrent_Ratio, Comparator.nullsFirst(BigDecimal::compareTo)).reversed())
+                .limit(5)
+                .map(StockVO::getTicker_Symbol)
+                .toList();
+        //Convert a 1-1 list to Map
+        Map<Integer,String>sectorNameByIdMap=allSectors.stream()
+                .collect(Collectors.toMap(
+                        SectorVO::getSectorID,
+                        SectorVO::getSectorName
+        ));
+        //Convert a 1-Many List to a Map
+        SectorVO mafiaSector=new SectorVO(45);
+        mafiaSector.setSectorName("Mafia");
+        allSectors.add(mafiaSector);
+        SectorVO junkSector=new SectorVO(45);
+        junkSector.setSectorName("Some Junk");
+        allSectors.add(junkSector);
+
+        Map<Integer, String> collect2 = allSectors.stream()
+                .collect(Collectors.toMap(
+                        SectorVO::getSectorID,
+                        SectorVO::getSectorName,
+                        (x, y) -> x
+                ));
+//get a single String with all Sector Names Comma Seperated
+        String allSectorNameString=allSectors.stream()
+                .map(SectorVO::getSectorName)
+                .sorted()
+                .collect(Collectors.joining(","));
+//Calulcate Total marketCAP for HealthCAre Stocks
+        Optional<BigDecimal> reduce = stockFundamentals.stream()
+                .filter(stockVO -> stockVO.getSector_Id() == 34)
+                .map(StockVO::getMarket_Cap)
+                .reduce((a, b) -> a.add(b));
+        reduce.ifPresent(System.out::println);
+//split all Stocks Price History by Month or
+       LocalDate fromDate =LocalDate.parse("2019-01-01", DateTimeFormatter.ofPattern("yyyy,MM,dd"));
+        List<StockPriceHistrory>AmdPriceHIstoryList = stockPriceHistoryDao.StockPricehistoryDao("AMD", fromDate, fromDate.plusYears(1));
+        Map<Month, List<StockPriceHistrory>> collect3 = AmdPriceHIstoryList.stream()
+                .collect(Collectors.groupingBy(stockPriceHistrory -> stockPriceHistrory.getTradingDate().getMonth()));
+    }
+
+
 }

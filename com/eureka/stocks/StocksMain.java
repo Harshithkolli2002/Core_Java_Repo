@@ -1,7 +1,8 @@
 package com.eureka.stocks;
 
 
-import com.eureka.stocks.VO.SectorVO;
+import com.eureka.stocks.VO
+        .SectorVO;
 import com.eureka.stocks.VO.StockPriceHistrory;
 import com.eureka.stocks.VO.StockVO;
 import com.eureka.stocks.VO.SubSectorVO;
@@ -58,6 +59,14 @@ public class StocksMain {
             //
             marketAnaService.dealingWithHealthCareStocks();
             marketAnaService.numberOfStocksBySector();
+
+            LocalDate fromDate2 = LocalDate.parse("2018-01-01", DateTimeFormatter.ofPattern("yyyy-MM-dd"));
+            LocalDate toDate2 = LocalDate.parse("2019-01-01", DateTimeFormatter.ofPattern("yyyy-MM-dd"));
+
+
+
+            marketAnaService.getLowestPriceForStock("INTL",fromDate2,toDate2);
+            marketAnaService.streamsRecap();
         } catch (Exception e) {
             e.printStackTrace();
         }
